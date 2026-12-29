@@ -28,20 +28,24 @@ Particle::Particle(Vector3D pos, Vector3D vel, Vector3D ac,float masa, float dam
 }
 
 
-Particle::Particle(Vector3D pos, Vector3D vel, Vector3D ac, float dam, float m, float size, Vector4 color) : masa(m), _size(size)
+Particle::Particle(Vector3D pos, Vector3D vel, Vector3D ac, float dam, float m, float size, Vector4 color, bool esCaja): masa(m), _size(size), _esCaja(esCaja)
 {
-	this->vel = vel;
-	this->acel = ac;
-	this->damping = dam;
-	this->pose = physx::PxTransform(pos._x, pos._y, pos._z);
-	physx::PxShape* shape = CreateShape(physx::PxSphereGeometry(_size));
-	this->renderItem = new RenderItem(shape, &pose, color);
+	vel = Vector3D(vel._x, vel._y, vel._z);
+	acel = ac;
+	damping = dam;
+
+	pose = physx::PxTransform(pos._x, pos._y, pos._z);
+
+	physx::PxShape* shape = nullptr;
+
+	if (_esCaja) shape = CreateShape(physx::PxBoxGeometry(_size, _size, _size));
+	else shape = CreateShape(physx::PxSphereGeometry(_size));
+
+	renderItem = new RenderItem(shape, &pose, color);
+
 	shape->release();
 
 	_proyectile = true;
-
-	masa = m; 
-
 }
 
 Particle::~Particle()
@@ -94,5 +98,5 @@ Particle::addForce(const Vector3D& fuerza)
 Particle* 
 Particle::clone() const
 {
-	return new Particle(getPosition(),vel,acel, damping,masa,_size, renderItem->color);
+	return new Particle(getPosition(),vel,acel, damping,masa,_size, renderItem->color, _esCaja);
 }

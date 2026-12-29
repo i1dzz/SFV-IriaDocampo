@@ -263,8 +263,11 @@
   <ItemGroup>
     <ClCompile Include="callbacks.cpp" />
     <ClCompile Include="ForceGenerator.cpp" />
+    <ClCompile Include="ForceGeneratorBuoyancy.cpp" />
+    <ClCompile Include="ForceGeneratorElastic.cpp" />
     <ClCompile Include="ForceGeneratorExplosion.cpp" />
     <ClCompile Include="ForceGeneratorGravity.cpp" />
+    <ClCompile Include="ForceGeneratorSpring.cpp" />
     <ClCompile Include="ForceGeneratorVortex.cpp" />
     <ClCompile Include="ForceGeneratorWind.cpp" />
     <ClCompile Include="GeneradorDeParticulas.cpp" />
@@ -272,6 +275,7 @@
     <ClCompile Include="P0S_Scene.cpp" />
     <ClCompile Include="P1S_Scene.cpp" />
     <ClCompile Include="P2S_Scene.cpp" />
+    <ClCompile Include="P3S_Scene.cpp" />
     <ClCompile Include="Particle.cpp" />
     <ClCompile Include="Proyectil.cpp" />
     <ClCompile Include="RenderUtils.cpp" />
@@ -287,14 +291,18 @@
     <ClInclude Include="core.hpp" />
     <ClInclude Include="EmptyScene.h" />
     <ClInclude Include="ForceGenerator.h" />
+    <ClInclude Include="ForceGeneratorBuoyancy.h" />
+    <ClInclude Include="ForceGeneratorElastic.h" />
     <ClInclude Include="ForceGeneratorExplosion.h" />
     <ClInclude Include="ForceGeneratorGravity.h" />
+    <ClInclude Include="ForceGeneratorSpring.h" />
     <ClInclude Include="ForceGeneratorVortex.h" />
     <ClInclude Include="ForceGeneratorWind.h" />
     <ClInclude Include="GeneradorDeParticulas.h" />
     <ClInclude Include="P0S_Scene.h" />
     <ClInclude Include="P1S_Scene.h" />
     <ClInclude Include="P2S_Scene.h" />
+    <ClInclude Include="P3S_Scene.h" />
     <ClInclude Include="Particle.h" />
     <ClInclude Include="Proyectil.h" />
     <ClInclude Include="RenderUtils.hpp" />

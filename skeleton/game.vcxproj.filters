@@ -25,6 +25,10 @@
     <ClCompile Include="ForceGeneratorExplosion.cpp" />
     <ClCompile Include="Proyectil.cpp" />
     <ClCompile Include="SistemaDeParticulas.cpp" />
+    <ClCompile Include="ForceGeneratorSpring.cpp" />
+    <ClCompile Include="P3S_Scene.cpp" />
+    <ClCompile Include="ForceGeneratorElastic.cpp" />
+    <ClCompile Include="ForceGeneratorBuoyancy.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="core.hpp" />
@@ -52,6 +56,10 @@
     <ClInclude Include="ForceGeneratorExplosion.h" />
     <ClInclude Include="Proyectil.h" />
     <ClInclude Include="SistemaDeParticulas.h" />
+    <ClInclude Include="ForceGeneratorSpring.h" />
+    <ClInclude Include="P3S_Scene.h" />
+    <ClInclude Include="ForceGeneratorElastic.h" />
+    <ClInclude Include="ForceGeneratorBuoyancy.h" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Render">
