@@ -124,7 +124,7 @@ void P3S_Scene::actualizarFisica(float dt)
     gravedadFlotante->updateForce(pFlotante);
     empuje->updateForce(pFlotante);
 
-    // Integrar todas las partículas.
+    // Integrar particulas
     pFijo->integrate(dt);
 
     pMuelleA->integrate(dt);
@@ -146,7 +146,7 @@ void P3S_Scene::update(double dt)
         acumulador -= m_gFixedTimestep;
     }
 
-    // Actualizar representación de los muelles
+    //Actualizar muelles visuales
     actualizarMuelleVisual( visualFijo, Vector3D(-50.0f, 15.0f, 0.0f), pFijo->getPosition());
     actualizarMuelleVisual( visualDoble, pMuelleA->getPosition(), pMuelleB->getPosition());
     actualizarMuelleVisual( visualGoma, pGomaA->getPosition(), pGomaB->getPosition());
@@ -233,24 +233,18 @@ void P3S_Scene::keyPress( unsigned char key, const physx::PxTransform& camera)
 
 void P3S_Scene::cleanup()
 {
-    // Generadores de fuerzas.
     delete gravedadFijo;
     delete muelleFijo;
-
     delete gravedadMuelleA;
     delete gravedadMuelleB;
     delete muelleA;
     delete muelleB;
-
     delete gravedadGomaA;
     delete gravedadGomaB;
     delete gomaA;
     delete gomaB;
-
     delete gravedadFlotante;
     delete empuje;
-
-    // Partículas.
     delete pFijo;
 
     delete pMuelleA;
@@ -261,7 +255,6 @@ void P3S_Scene::cleanup()
 
     delete pFlotante;
 
-    // Representaciones visuales.
     auto liberarMuelle = [](MuelleVisual& visual)
         {
             for (RenderItem*& item : visual.items)
@@ -290,7 +283,6 @@ void P3S_Scene::cleanup()
         agua = nullptr;
     }
 
-    // Reiniciar punteros.
     pFijo = nullptr;
 
     pMuelleA = nullptr;

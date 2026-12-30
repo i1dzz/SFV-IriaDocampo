@@ -20,6 +20,7 @@
 #include "Particle.h"
 #include "Vector3D.h"
 
+
 #include <iostream>
 // Para las escenas del curso, se incluyen los headers de las prácticas y la escena vacía
 #include "SceneManager.h"
@@ -28,6 +29,10 @@
 #include "P1S_Scene.h"
 #include "P2S_Scene.h"
 #include "P3S_Scene.h"
+
+//Practica 5
+#include "Practica5/EscenaSolidosRigidos.h"
+#include "Practica5/EjerciciosCuaterniones.h"
 
 #include <foundation/PxSimpleTypes.h>
 #include <PxPhysicsVersion.h> // <- Macros for PhysX version checking
@@ -63,7 +68,8 @@ ContactReportCallback gContactReportCallback;
 
 
 
-
+EscenaSolidosRigidos gEscenaP5;
+EjerciciosCuaterniones gEjerciciosP5;
 
 // Global variables for physics timing. We use a fixed timestep for physics simulation, and accumulate time to determine when to step the physics simulation.
 double gPhysicsTimeAccumulator = 0.0;
@@ -112,6 +118,10 @@ void initPhysics(bool interactive)
 	sceneDesc.filterShader = contactReportFilterShader;
 	sceneDesc.simulationEventCallback = &gContactReportCallback;
 	gScene = gPhysics->createScene(sceneDesc);
+
+	gEscenaP5.init(gPhysics, gScene);
+	gEjerciciosP5.init(gPhysics, gScene);
+
 	// Registrar las prácticas/escenas del curso
 	SceneManager::instance().registerScene<EmptyScene>("EscenaVacia");
 	SceneManager::instance().registerScene<P0S_Scene>("P0");
@@ -120,7 +130,7 @@ void initPhysics(bool interactive)
 	SceneManager::instance().registerScene<P3S_Scene>("P3");
 	
 	// Cargar la escena inicial
-	SceneManager::instance().changeScene("P3");
+	//SceneManager::instance().changeScene("P3");
 
 	
 }
@@ -141,6 +151,8 @@ void stepPhysics(bool interactive, double t)
 	// This loop allows for multiple physics steps if the accumulated time exceeds the fixed timestep
 	while (gPhysicsTimeAccumulator >= gFixedTimestep)
 	{
+		gEscenaP5.update(static_cast<float>(gFixedTimestep));
+
 		// simulate() arranca la simulación de forma asíncrona en el hilo de físicas
 		gScene->simulate(static_cast<PxReal>(gFixedTimestep));
 
@@ -163,9 +175,13 @@ void cleanupPhysics(bool interactive)
 {
 	PX_UNUSED(interactive);
 	 
+	gEscenaP5.cleanup();
+	gEjerciciosP5.cleanup();
+
 
 	// Clean scene and dispatcher first to avoid memory leaks
 	if (gScene) {
+
 		gScene->release();
 		gScene = nullptr;
 	}
@@ -209,11 +225,13 @@ void cleanupPhysics(bool interactive)
 // Function called when a key is pressed
 void keyPress(unsigned char key, const PxTransform& camera)
 {
+	gEscenaP5.keyPress(key);
+	gEjerciciosP5.keyPress(key);
 	PX_UNUSED(camera);
 
 	SceneManager::instance().keyPress(key, camera);
 
-	
+
 }
 
 void onCollision(physx::PxActor* actor1, physx::PxActor* actor2)

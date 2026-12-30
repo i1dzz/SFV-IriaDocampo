@@ -13,20 +13,16 @@ public:
 
     void updateForce(Particle* particle) override
     {
-        if (particle == nullptr || _altura <= 0.0f || _volumen <= 0.0f)
-            return;
+        if (particle == nullptr || _altura <= 0.0f || _volumen <= 0.0f) return;
 
         float h = particle->getPosition()._y;
         float sumergido = 0.0f;
 
-        if (h - _nivelAgua > _altura * 0.5f)
-            sumergido = 0.0f;
-        else if (_nivelAgua - h > _altura * 0.5f)
-            sumergido = 1.0f;
-        else
-            sumergido = (_nivelAgua - h) / _altura + 0.5f;
+        if (h - _nivelAgua > _altura * 0.5f)  sumergido = 0.0f;
+        else if (_nivelAgua - h > _altura * 0.5f) sumergido = 1.0f;
+        else sumergido = (_nivelAgua - h) / _altura + 0.5f;
 
-        // Limitar la fracción sumergida entre 0 y 1.
+        // Limitar la fracción sumergida entre 0 y 1
         if (sumergido < 0.0f) sumergido = 0.0f;
         if (sumergido > 1.0f) sumergido = 1.0f;
 
