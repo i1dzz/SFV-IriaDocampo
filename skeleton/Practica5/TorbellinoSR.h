@@ -4,7 +4,7 @@
 // Campo de velocidades que gira en torno al eje Y que pasa por _centro, mas un empuje hacia arriba.
 class TorbellinoSR : public GeneradorFuerzaSR {
 public:
-	TorbellinoSR(Vector3 centro = Vector3(0.0f, 0.0f, 0.0f), float intensidad = 100.0f);
+	TorbellinoSR(Vector3 centro = Vector3(0.0f, 0.0f, 0.0f), float intensidad = 500.0f);
 
 	void updateForce(SolidoRigido* solido) override;
 
